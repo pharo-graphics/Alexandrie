@@ -65,7 +65,12 @@ BaselineOfAlexandrie >> baseline: spec [
 					with: [ spec requires: #('Alexandrie-HarfbuzzCairo') ];
 				package: 'Alexandrie-HarfbuzzVariableFonts-Tests'
 					with: [ spec requires: #('Alexandrie-HarfbuzzVariableFonts' 'Alexandrie-HarfbuzzCairo-Tests') ];
-				
+
+				package: 'Alexandrie-HarfbuzzGPU'
+					with: [ spec requires: #('Alexandrie-Harfbuzz') ];
+				package: 'Alexandrie-HarfbuzzGPU-Tests'
+					with: [ spec requires: #('Alexandrie-HarfbuzzGPU' 'Alexandrie-Harfbuzz-Tests') ];
+
 				package: 'Alexandrie-Canvas'
 					with: [ spec requires: #('Alexandrie-Cairo' 'Alexandrie-Blur') ];
 				package: 'Alexandrie-Canvas-Tests'
@@ -96,6 +101,12 @@ BaselineOfAlexandrie >> baseline: spec [
 				group: 'development' with: #(
 					'Alexandrie-NewTools-Tests'
 					'Alexandrie-Harfbuzz-Tests'
+
+					"Do not load the tests until #113"
+					'Alexandrie-HarfbuzzCairo'
+					'Alexandrie-HarfbuzzVariableFonts'
+					'Alexandrie-HarfbuzzGPU'
+
 					'Alexandrie-Blur-Tests'
 					'Alexandrie-Canvas-Tests'
 					'Alexandrie-CairoFreetype-Tests'
