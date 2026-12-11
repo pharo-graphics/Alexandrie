@@ -187,9 +187,6 @@ BaselineOfAlexandrie >> stdoutLibraryVersions [
 		'Harfbuzz: '. {
 			[ (self class environment at: #AeHarfbuzzLibrary) uniqueInstance versionString ].
 			[ (self class environment at: #AeHarfbuzzLibrary) uniqueInstance libraryName ]}.
-		'SDL2:     '. {
-			[ (self class environment at: #SDL2) version versionString ].
-			[ (self class environment at: #SDL2Library) uniqueInstance libraryName ]}.
 
 	} 	pairsDo: [ :label :blockArray |
 		Stdio stdout << label.
