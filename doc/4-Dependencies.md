@@ -4,19 +4,17 @@ The dynamic libraries provided by the Pharo VM satisfy the project needs in all 
 - Cairo: 1.17.4
 - FreeType: 2.12.1
 - Harfbuzz: 5.3.1
-- SDL2: 2.30.6
 
 You can find the library versions by printing the result of the following expression:
 ```smalltalk
 { #Cairo -> AeCairoLibrary uniqueInstance versionString.
   #Freetype -> AeFTLibrary newInitialized versionString.
-  #Harfbuzz -> AeHarfbuzzLibrary uniqueInstance versionString.
-  #SDL2 -> SDL2 version versionString } asOrderedDictionary
+  #Harfbuzz -> AeHarfbuzzLibrary uniqueInstance versionString } asOrderedDictionary
 ```
 
 ## Updating libraries locally
 
-The following notes show how to try the most recent Cairo, Freetype and Harfbuzz libraries on your system. We miss SDL2 library; please read about SDL2 at the final of this document.
+The following notes show how to try the most recent Cairo, Freetype and Harfbuzz libraries on your system.
 
 **Mac/Linux**
 
@@ -44,17 +42,22 @@ This is an example of how to run benchmarks from Terminal:
 ./pharo-vm-nolibs/Pharo.app/Contents/MacOS/Pharo --headless Pharo.image eval "AeBenchFigureGridRunner new run"
 ```
 
-**Windows**
+#### Windows
 
-Download the zip bundle of [latest Harfbuzz release](https://github.com/harfbuzz/harfbuzz/releases).
-Copy `pharo-vm` as `pharo-vm-nolibs` and uncompress the zip into it. Replace files! (this is key).
-Open Pharo with the new libs with `./pharo-vm-nolibs/Pharo.exe Pharo.image`.
+Run the following in the **MSYS2 MINGW64** shell:
 
-WARNING: Harfbuzz-Freetype doesn't work.
+```bash
+cp -r pharo-vm pharo-vm-nolibs
 
----
+for LIB_PREFIX in libpng libpixman libharfbuzz libfreetype libfontconfig libcairo \
+                  libbz2 libexpat zlib1 libgcc_s_seh libwinpthread
+do
+  rm -v pharo-vm-nolibs/${LIB_PREFIX}*.dll
+done
+```
 
-SDL2
-----
+Launch from the **MSYS2 MINGW64** shell:
 
-Update the SDL2 library similarly to Cairo and other libraries. First, build or install the SDL2 library as explained in https://wiki.libsdl.org/SDL2/Installation. On Mac, the [Homebrew formulae](https://formulae.brew.sh/formula/sdl2) works well. On Windows, you can download the SDL2 library [from here](https://github.com/libsdl-org/SDL/releases/latest).
+```bash
+./pharo-vm-nolibs/Pharo.exe Pharo.image
+```
