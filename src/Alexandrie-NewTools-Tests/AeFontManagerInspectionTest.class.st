@@ -38,5 +38,6 @@ AeFontManagerInspectionTest >> testInspectFaces [
 			#('Source Code Pro' #italic #normal #normal)
 			#('Source Sans Pro' #normal #normal #normal)
 			#('Source Sans Pro' #normal #bold #normal)
-			#('Source Sans Pro' #italic #normal #normal))
+			#('Source Sans Pro' #italic #normal #normal)
+			#('SourceCodeVF' #normal #normal #normal))
 ]
