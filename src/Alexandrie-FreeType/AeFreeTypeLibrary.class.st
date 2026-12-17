@@ -24,6 +24,5 @@ AeFreeTypeLibrary >> unix64LibraryName [
 { #category : #'accessing - platform' }
 AeFreeTypeLibrary >> win32LibraryName [
 
-	^ FFIWindowsLibraryFinder findLibrary: 'libfreetype-6.dll'
-
+	^ FFIWindowsLibraryFinder findAnyLibrary: 	#( 'libfreetype.dll' 'libfreetype-6.dll' 'freetype.dll' )
 ]
