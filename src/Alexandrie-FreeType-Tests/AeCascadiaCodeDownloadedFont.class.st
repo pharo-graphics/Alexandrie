@@ -7,7 +7,7 @@ Class {
 { #category : #accessing }
 AeCascadiaCodeDownloadedFont >> baseUrl [
 
-	^ 'https://github.com/microsoft/cascadia-code/raw/v2111.01/sources/vtt_data/'
+	^ 'https://raw.githubusercontent.com/microsoft/cascadia-code/v2111.01/sources/vtt_data/'
 ]
 
 { #category : #accessing }

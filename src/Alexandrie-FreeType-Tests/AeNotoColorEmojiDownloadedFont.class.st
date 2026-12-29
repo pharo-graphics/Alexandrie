@@ -12,7 +12,7 @@ Class {
 { #category : #accessing }
 AeNotoColorEmojiDownloadedFont >> baseUrl [
 
-	^ 'https://github.com/googlefonts/noto-emoji/raw/v2018-08-10-unicode11/fonts/'
+	^ 'https://raw.githubusercontent.com/googlefonts/noto-emoji/v2018-08-10-unicode11/fonts/'
 ]
 
 { #category : #accessing }
