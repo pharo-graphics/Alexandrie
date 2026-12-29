@@ -1,5 +1,5 @@
 "
-I test the download of the fonts that the subclasses of `AeDownloadedFont` describe. My tests need a network connection.
+I test the addresses and the download of the fonts that the subclasses of `AeDownloadedFont` describe. My tests need no network connection.
 "
 Class {
 	#name : #AeDownloadedFontTest,
@@ -9,33 +9,31 @@ Class {
 
 { #category : #tests }
 AeDownloadedFontTest >> testDownload [
+	"The server is in the image, so that this test needs no network. The class of the font is anonymous, so that #ensureAllDownloadedAt: does not find it."
 
-	| aFont aDirectory |
-	self timeLimit: 60 seconds.
-
+	| aFontClass aDirectory |
 	aDirectory := FileReference newTempFilePrefix: 'AeDownloadedFontTest' suffix: ''.
-	aFont := AeCascadiaCodeDownloadedFont new
-		downloadDirectory: aDirectory;
-		yourself.
+	aFontClass := AeCascadiaCodeDownloadedFont newAnonymousSubclass.
 
-	[	self shouldnt: [ aFont download ] raise: Deprecation.
-		self assert: aFont isDownloaded
+	[ ZnServer withOSAssignedPortDo: [ :aServer |
+		| aFont |
+		aServer onRequestRespond: [ :aRequest | ZnResponse ok: (ZnEntity bytes: #[ 1 2 3 ]) ].
+		aFontClass compile: 'baseUrl ^ ', aServer localUrl asString printString.
+		aFont := aFontClass new
+			downloadDirectory: aDirectory;
+			yourself.
+
+		self shouldnt: [ aFont download ] raise: Deprecation.
+		self
+			assert: (aFont fileReference binaryReadStreamDo: [ :aStream | aStream upToEnd ])
+			equals: #[ 1 2 3 ] ]
 	] ensure: [ aDirectory ensureDeleteAll ]
 ]
 
 { #category : #tests }
-AeDownloadedFontTest >> testUrlsDoNotRedirect [
-	"The headers of a redirection from github.com can be longer than what Zinc accepts."
-
-	self timeLimit: 60 seconds.
+AeDownloadedFontTest >> testUrlsAvoidRedirection [
+	"github.com redirects to raw.githubusercontent.com, with a header that can be longer than what Zinc accepts."
 
 	AeDownloadedFont allSubclassesDo: [ :each |
-		| aFont aClient |
-		aFont := each new.
-		aClient := ZnClient new.
-		aClient
-			beOneShot;
-			followRedirects: false;
-			head: aFont baseUrl, aFont fileName.
-		self assert: aClient response code equals: 200 ]
+		self deny: each new baseUrl asUrl host equals: 'github.com' ]
 ]
