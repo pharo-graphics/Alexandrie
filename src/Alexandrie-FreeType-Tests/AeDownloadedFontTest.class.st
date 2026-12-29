@@ -35,5 +35,5 @@ AeDownloadedFontTest >> testUrlsAvoidRedirection [
 	"github.com redirects to raw.githubusercontent.com, with a header that can be longer than what Zinc accepts."
 
 	AeDownloadedFont allSubclassesDo: [ :each |
-		self deny: each new baseUrl asUrl host equals: 'github.com' ]
+		self deny: each new baseUrl asZnUrl host equals: 'github.com' ]
 ]
