@@ -790,13 +790,22 @@ AeCanvas >> setBackgroundWith: aBlock alpha: aDouble [
 { #category : #'API - background' }
 AeCanvas >> setBackgroundWithForm: aForm alpha: aDouble [
 
-	self
-		setBackgroundWith: [ 
-			| aCairoSurface |
-			aCairoSurface := formToCairoSurfaceCache at: aForm.
-			cairoContext sourceSurface: aCairoSurface ]
- 		alpha: aDouble
+	self setBackgroundWithForm: aForm extendMode: AeCairoExtendMode none alpha: aDouble
+]
 
+{ #category : #'API - background' }
+AeCanvas >> setBackgroundWithForm: aForm extendMode: anExtendMode alpha: aDouble [
+	"Set a form as the background, with an `AeCairoExtendMode` that says what to draw outside of the form.
+
+	With `AeCairoExtendMode none`, the edges of an enlarged form fade into what is behind it, because Cairo mixes them with the transparent pixels outside of the form.
+	Use `AeCairoExtendMode pad` to keep them opaque.
+	In this case the path must not be larger than the form, otherwise the last pixels of the form fill the rest of the path."
+
+	self
+		setBackgroundWith: [
+			cairoContext sourceSurface: (formToCairoSurfaceCache at: aForm).
+			cairoContext source extend: anExtendMode ]
+		alpha: aDouble
 ]
 
 { #category : #'API - background' }
