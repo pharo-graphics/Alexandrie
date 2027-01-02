@@ -113,8 +113,8 @@ AeFontManagerTest >> testScanDefaultDirectories [
 	timeToScan := [aManager scanDefaultDirectories] timeToRun.
 	
 	self denyEmpty: aManager familyNames.
-	'Time to scan system fonts: ' trace. timeToScan traceCr.
-	'Number of system fonts: ' trace. aManager familyNames size traceCr.
+	'Time to scan system fonts: ' trace. timeToScan trace. OSPlatform current lineEnding trace.
+	'Number of system fonts: ' trace. aManager familyNames size trace. OSPlatform current lineEnding trace.
 ]
 
 { #category : #tests }

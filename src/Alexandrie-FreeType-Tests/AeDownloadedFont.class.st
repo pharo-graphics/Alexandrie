@@ -30,7 +30,8 @@ AeDownloadedFont >> baseUrl [
 { #category : #actions }
 AeDownloadedFont >> download [
 	
-	('Downloading {1}...' format: { self familyName }) traceCr.
+	('Downloading {1}...' format: { self familyName }) trace.
+	OSPlatform current lineEnding trace.
 
 	[	ZnClient new
 			url: self baseUrl, self fileName;
@@ -40,8 +41,8 @@ AeDownloadedFont >> download [
 			downloadTo: self downloadDirectory ensureCreateDirectory; yourself.
 
 		'
-Download finished - ' trace ] timeToRun traceCr.
-
+Download finished - ' trace ] timeToRun trace.
+	OSPlatform current lineEnding trace.
 ]
 
 { #category : #accessing }

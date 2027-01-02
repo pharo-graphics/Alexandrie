@@ -7,7 +7,7 @@ Class {
 { #category : #accessing }
 AeSourceCodeVFDownloadedFont >> baseUrl [
 
-	^ 'https://github.com/adobe-fonts/source-code-pro/raw/2.042R-u/1.062R-i/1.026R-vf/VF/'
+	^ 'https://raw.githubusercontent.com/adobe-fonts/source-code-pro/2.042R-u/1.062R-i/1.026R-vf/VF/'
 ]
 
 { #category : #accessing }
